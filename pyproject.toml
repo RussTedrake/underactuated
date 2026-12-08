@@ -55,20 +55,20 @@ drake = ">=1.58.0"
 gradescope-utils = { version=">=0.4.0", optional=true }
 ipython = ">=9.19.1"
 ipywidgets = { version=">=8.1.9" } # TODO: purge this
-lxml = {version = ">=6.2.0", extras = ["html_clean"], optional=true }
+lxml = {version = ">=6.2.1", extras = ["html_clean"], optional=true }
 matplotlib = {version = ">=3.11.2", extras = ["mplot3d"]}
 mpld3 = ">=0.5.12"
 nbconvert = { version = ">=7.17.2", optional = true }
 nbformat = { version = ">=5.11.1", optional = true }
 numpy = ">=2.5.5"
-pandas = { version=">=3.1.1", optional=true }
+pandas = { version=">=3.1.2", optional=true }
 pillow = ">=13.0.0"
 pydot = ">=4.0.1"
 scipy = { version=">=1.18.1", optional=true }
 # Minimum fixed version for Beautiful Soup's transitive selector dependency.
-soupsieve = ">=4.1.3"
+soupsieve = ">=4.1.4"
 timeout-decorator = { version=">=0.4.1", optional=true }
-tornado = { version = ">=6.6.1", optional = true }
+tornado = { version = ">=6.6.2", optional = true }
 # Keep transitive security fixes in the manifest for unlocked installs too.
 fonttools = ">=4.69.1"
 jinja2 = ">=3.1.6"
@@ -112,7 +112,7 @@ myst-parser = ">=2.0.0"
 sphinx_rtd_theme = ">=3.1.0"
 # Docs-only installs need the same transitive security minimums.
 fonttools = ">=4.69.1"
-idna = ">=3.20"
+idna = ">=3.21"
 jinja2 = ">=3.1.6"
 pygments = ">=2.21.0"
 urllib3 = ">=2.8.0"
@@ -122,7 +122,7 @@ urllib3 = ">=2.8.0"
 beautifulsoup4 = ">=4.15.0"
 black = { version = ">=26.10.1", extras = ["jupyter"] }
 # Minimum fixed version for SecretStorage's Linux-only dependency.
-cryptography = { version = ">=50.0.2", markers = "sys_platform == 'linux'" }
+cryptography = { version = ">=51.0.1", markers = "sys_platform == 'linux'" }
 mysql-connector-python = ">=26.10.0"
 packaging = ">=26.4"
 pip-requirements-parser = ">=32.0"
@@ -134,12 +134,12 @@ pytest-xdist = ">=3.6,<4"
 requests = ">=2.34.2"
 # Minimum versions for transitive development dependency security fixes.
 dulwich = ">=1.2.22"
-filelock = ">=4.3.1"
-idna = ">=3.20"
+filelock = ">=4.3.3"
+idna = ">=3.21"
 msgpack = ">=1.2.4"
 pygments = ">=2.21.0"
 urllib3 = ">=2.8.0"
-virtualenv = ">=21.15.13"
+virtualenv = ">=21.15.14"
 
 [tool.black]
 include = '\.ipynb?$|\.pyi?$'
