@@ -51,14 +51,14 @@ priority = "explicit"
 [tool.poetry.dependencies]
 python = "<4.0,>=3.12"
 #drake = { version = ">=0.0.20250328 <1.0", source = "drake-nightly" }
-drake = ">=1.58.0"
+drake = ">=1.59.0"
 gradescope-utils = { version=">=0.4.0", optional=true }
 ipython = ">=9.19.1"
 ipywidgets = { version=">=8.1.9" } # TODO: purge this
 lxml = {version = ">=6.2.1", extras = ["html_clean"], optional=true }
 matplotlib = {version = ">=3.11.2", extras = ["mplot3d"]}
 mpld3 = ">=0.5.12"
-nbconvert = { version = ">=7.17.2", optional = true }
+nbconvert = { version = ">=7.18.0", optional = true }
 nbformat = { version = ">=5.11.1", optional = true }
 numpy = ">=2.5.5"
 pandas = { version=">=3.1.2", optional=true }
@@ -104,7 +104,7 @@ optional = true
 # needed to import for a file that sphinx autodoc is trying to index.
 # Should match drake version above.
 #drake = { version = ">=0.0.20250328 <1.0", source = "drake-nightly" }
-drake = ">=1.58.0"
+drake = ">=1.59.0"
 ipython = ">=9.19.1"
 pillow = ">=13.0.0"
 sphinx = ">=9.1.1"
@@ -112,7 +112,7 @@ myst-parser = ">=2.0.0"
 sphinx_rtd_theme = ">=3.1.0"
 # Docs-only installs need the same transitive security minimums.
 fonttools = ">=4.69.1"
-idna = ">=3.21"
+idna = ">=3.22"
 jinja2 = ">=3.1.6"
 pygments = ">=2.21.0"
 urllib3 = ">=2.8.0"
@@ -120,26 +120,26 @@ urllib3 = ">=2.8.0"
 [tool.poetry.group.dev.dependencies]
 # These should not appear as requirements in any BUILD.bazel (except htmlbook)
 beautifulsoup4 = ">=4.15.0"
-black = { version = ">=26.10.1", extras = ["jupyter"] }
+black = { version = ">=26.12.0", extras = ["jupyter"] }
 # Minimum fixed version for SecretStorage's Linux-only dependency.
 cryptography = { version = ">=51.0.1", markers = "sys_platform == 'linux'" }
 mysql-connector-python = ">=26.10.0"
 packaging = ">=26.4"
 pip-requirements-parser = ">=32.0"
-poetry = ">=2.5.2,<2.6.0"
+poetry = ">=2.5.3,<2.6.0"
 pre-commit = ">=4.7.0"
 pytest = ">=9.2.0"
 pytest-timeout = ">=2.3.1"
-pytest-xdist = ">=3.6,<4"
+pytest-xdist = ">=3.9.0,<4"
 requests = ">=2.34.2"
 # Minimum versions for transitive development dependency security fixes.
 dulwich = ">=1.2.22"
-filelock = ">=4.3.3"
-idna = ">=3.21"
+filelock = ">=4.5.1"
+idna = ">=3.22"
 msgpack = ">=1.2.4"
 pygments = ">=2.21.0"
 urllib3 = ">=2.8.0"
-virtualenv = ">=21.15.14"
+virtualenv = ">=21.17.4"
 
 [tool.black]
 include = '\.ipynb?$|\.pyi?$'
