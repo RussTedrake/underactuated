@@ -26,6 +26,11 @@ entry exists, check that prefetch and pytest use the same user and cache
 directory. If a test adds a new remote package, add it to
 `setup/prefetch_remotes.py`.
 
+Data files (`FindDataResource`) are read from the `book/data` submodule. The
+pip job imports the installed wheel, which would otherwise look for them
+next to site-packages and download them from the course website; it sets
+`UNDERACTUATED_DATA_DIR` to the checked-out submodule instead.
+
 See Drake's [network policy documentation](https://drake.mit.edu/doxygen_cxx/group__allow__network.html).
 
 # Notebook coverage

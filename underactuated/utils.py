@@ -29,8 +29,15 @@ def FindResource(filename):
 def FindDataResource(filename: str):
     """
     Returns the absolute path to the given filename relative to the data directory; fetching it from a remote host if necessary.
+
+    The data directory defaults to `book/data` next to the underactuated
+    package, and can be overridden with the `UNDERACTUATED_DATA_DIR`
+    environment variable (e.g., to point an installed wheel at a local checkout
+    of the data submodule).
     """
-    data = os.path.join(os.path.dirname(os.path.dirname(__file__)), "book", "data")
+    data = os.environ.get("UNDERACTUATED_DATA_DIR") or os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "book", "data"
+    )
     if not os.path.exists(data):
         os.makedirs(data)
     path = os.path.join(data, filename)
