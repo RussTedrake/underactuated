@@ -29,7 +29,9 @@ directory. If a test adds a new remote package, add it to
 Data files (`FindDataResource`) are read from the `book/data` submodule. The
 pip job imports the installed wheel, which would otherwise look for them
 next to site-packages and download them from the course website; it sets
-`UNDERACTUATED_DATA_DIR` to the checked-out submodule instead.
+`UNDERACTUATED_DATA_DIR` to the checked-out submodule instead. Under notebook
+tests, a file missing from the data directory raises `FileNotFoundError`
+rather than being downloaded, so tests never depend on the course website.
 
 See Drake's [network policy documentation](https://drake.mit.edu/doxygen_cxx/group__allow__network.html).
 

@@ -42,6 +42,10 @@ def FindDataResource(filename: str):
         os.makedirs(data)
     path = os.path.join(data, filename)
     if not os.path.exists(path):
+        if running_as_test:
+            raise FileNotFoundError(
+                f"{path} was not found locally; it is required for testing."
+            )  # Keep tests deterministic and independent of network access.
         print(f"{path} was not found locally; downloading it now...")
         urlretrieve(f"https://underactuated.csail.mit.edu/data/{filename}", path)
     return path
