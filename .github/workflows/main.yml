@@ -110,10 +110,19 @@ jobs:
         run: |
           export DEBIAN_FRONTEND=noninteractive
           apt-get update -o APT::Acquire::Retries=4 -qq
-          apt-get install -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 -qy --no-install-recommends ca-certificates sudo git
+          apt-get install -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 -qy --no-install-recommends ca-certificates sudo git curl
           # Create non-root user for running repository setup / tests
           useradd -m -s /bin/bash runner
           echo 'runner ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+        shell: bash
+
+      - name: log runner public IP
+        # Recorded so that network blocks can be reported with source addresses.
+        continue-on-error: true
+        run: |
+          echo "UTC: $(date -u +%FT%TZ)"
+          echo "public IPv4: $(curl -4 -sS --max-time 10 https://api.ipify.org || echo unknown)"
+          echo "public IPv6: $(curl -6 -sS --max-time 10 https://api64.ipify.org || echo none)"
         shell: bash
 
       - name: checkout PR code
@@ -204,10 +213,19 @@ jobs:
         run: |
           export DEBIAN_FRONTEND=noninteractive
           apt-get update -o APT::Acquire::Retries=4 -qq
-          apt-get install -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 -qy --no-install-recommends ca-certificates sudo git
+          apt-get install -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 -qy --no-install-recommends ca-certificates sudo git curl
           # Create non-root user for running repository setup / tests
           useradd -m -s /bin/bash runner
           echo 'runner ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+        shell: bash
+
+      - name: log runner public IP
+        # Recorded so that network blocks can be reported with source addresses.
+        continue-on-error: true
+        run: |
+          echo "UTC: $(date -u +%FT%TZ)"
+          echo "public IPv4: $(curl -4 -sS --max-time 10 https://api.ipify.org || echo unknown)"
+          echo "public IPv6: $(curl -6 -sS --max-time 10 https://api64.ipify.org || echo none)"
         shell: bash
 
       - name: checkout PR code
@@ -296,6 +314,15 @@ jobs:
       (github.event_name != 'pull_request' &&
        github.event_name != 'pull_request_target')
     steps:
+      - name: log runner public IP
+        # Recorded so that network blocks can be reported with source addresses.
+        continue-on-error: true
+        run: |
+          echo "UTC: $(date -u +%FT%TZ)"
+          echo "public IPv4: $(curl -4 -sS --max-time 10 https://api.ipify.org || echo unknown)"
+          echo "public IPv6: $(curl -6 -sS --max-time 10 https://api64.ipify.org || echo none)"
+        shell: bash
+
       - name: checkout PR code
         if: github.event_name == 'pull_request_target'
         uses: actions/checkout@v6
