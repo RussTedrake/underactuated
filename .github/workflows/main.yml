@@ -177,7 +177,7 @@ jobs:
         run: |
           set -euo pipefail
           VENV_PYTHON="$(pwd)/.venv/bin/python"
-          sudo --preserve-env=OMP_NUM_THREADS,OPENBLAS_NUM_THREADS,MKL_NUM_THREADS,NUMEXPR_NUM_THREADS \
+          sudo --preserve-env=GITHUB_ACTIONS,OMP_NUM_THREADS,OPENBLAS_NUM_THREADS,MKL_NUM_THREADS,NUMEXPR_NUM_THREADS \
             -H -u runner env -u DISPLAY XDG_CACHE_HOME=/tmp \
             DRAKE_ALLOW_NETWORK=lcm:meshcat "$VENV_PYTHON" -m pytest -n 2 --dist loadfile -ra --durations=30 --junitxml=test-results/pytest.xml
         shell: bash
@@ -283,7 +283,7 @@ jobs:
         run: |
           set -euo pipefail
           find book/htmlbook -type f -name 'test_*.py' -delete  # remove htmlbook tests (extra Python requirements)
-          sudo --preserve-env=OMP_NUM_THREADS,OPENBLAS_NUM_THREADS,MKL_NUM_THREADS,NUMEXPR_NUM_THREADS \
+          sudo --preserve-env=GITHUB_ACTIONS,OMP_NUM_THREADS,OPENBLAS_NUM_THREADS,MKL_NUM_THREADS,NUMEXPR_NUM_THREADS \
             -H -u runner env -u DISPLAY XDG_CACHE_HOME=/tmp DRAKE_ALLOW_NETWORK=lcm:meshcat \
             UNDERACTUATED_DATA_DIR="$(pwd)/book/data" \
             python3 -m pytest -n 2 --dist loadfile -ra --durations=30 --junitxml=test-results/pytest.xml
